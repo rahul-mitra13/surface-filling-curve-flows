@@ -101,12 +101,12 @@ void GeodesicAlgorithmExact::best_point_on_the_edge_set(SurfacePoint& point, std
 
     double offset;
     double distance;
-    interval_pointer interval;
+    const_interval_pointer interval;
 
     list->find_closest_point(geom, point, offset, distance, interval, verbose);
 
     if (distance < best_total_distance) {
-      best_interval = interval;
+      best_interval = const_cast<interval_pointer>(interval);
       best_total_distance = distance;
       best_interval_position = offset;
     }
@@ -1133,12 +1133,12 @@ interval_pointer GeodesicAlgorithmExact::best_first_interval(const SurfacePoint&
 
       double offset;
       double distance;
-      interval_pointer interval;
+      const_interval_pointer interval;
 
       list->find_closest_point(geom, point, offset, distance, interval);
 
       if (interval && distance < best_total_distance) {
-        best_interval = interval;
+        best_interval = const_cast<interval_pointer>(interval);
         best_total_distance = distance;
         best_interval_position = offset;
         best_source_index = interval->source_index();
